@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.8.2](https://github.com/ivanoats/wsg-check/compare/v0.8.1...v0.8.2) (2026-12-04)
+
+
+### Dependencies
+
+* **deps:** combine and verify four Dependabot updates ([#279](https://github.com/ivanoats/wsg-check/issues/279)) ([9b69779](https://github.com/ivanoats/wsg-check/commit/9b69779b8f058410ec8485979efa10cf531f4274))
+
 ## [0.8.1](https://github.com/ivanoats/wsg-check/compare/v0.8.0...v0.8.1) (2026-11-17)
 
 
