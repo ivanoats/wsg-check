@@ -44,4 +44,6 @@ export default defineConfig({
   exclude: [],
   jsxFramework: 'react',
   outdir: 'styled-system',
+  // Ship only the tokens and keyframes the pages use.
+  optimize: { removeUnusedTokens: true, removeUnusedKeyframes: true },
 })
