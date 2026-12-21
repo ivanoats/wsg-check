@@ -34,7 +34,12 @@ export default defineConfig({
   // media-query condition. Restore the media query so Verdant's dark tokens
   // follow the OS setting, matching its prefers-contrast dark overrides.
   conditions: { extend: { dark: '@media (prefers-color-scheme: dark)' } },
-  presets: ['@pandacss/dev/presets', parkPresetWithoutOverlappingRecipes, verdantPreset],
+  presets: [
+    '@pandacss/preset-base',
+    '@pandacss/preset-panda',
+    parkPresetWithoutOverlappingRecipes,
+    verdantPreset,
+  ],
   include: ['./src/**/*.{js,jsx,ts,tsx}'],
   exclude: [],
   jsxFramework: 'react',
