@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { Field } from '@ark-ui/react/field'
-import { createStyleContext, styled } from 'styled-system/jsx'
+import { createSlotRecipeContext, styled } from 'styled-system/jsx'
 import { field, fieldInput, alert } from 'styled-system/recipes'
 import type { CheckResponseBody } from '@/api/types'
 import { primaryButtonClass, secondaryButtonClass } from '@/app/design-system'
@@ -13,9 +13,9 @@ const MAX_RECENT = 5
 const RESULT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 // ─── Verdant styled Field components ──────────────────────────────────────────
-// Use createStyleContext so each sub-component receives its recipe slot class
+// Use createSlotRecipeContext so each sub-component receives its recipe slot class
 // from the nearest FieldRoot context — no manual className props required.
-const { withProvider, withContext } = createStyleContext(field)
+const { withProvider, withContext } = createSlotRecipeContext(field)
 const FieldRoot = withProvider(Field.Root, 'root')
 const FieldLabel = withContext(Field.Label, 'label')
 const FieldErrorText = withContext(Field.ErrorText, 'errorText')
