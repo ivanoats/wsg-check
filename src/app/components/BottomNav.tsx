@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import { styled } from 'styled-system/jsx'
-import { css, cx } from 'styled-system/css'
+import { css } from 'styled-system/css'
 import Link from 'next/link'
 
 /** Navigation item definition */
@@ -42,7 +42,7 @@ const NAV_ITEMS: ReadonlyArray<NavItem> = [
   },
 ]
 
-const navLinkClass = css({
+const navLinkStyles = css.raw({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
@@ -66,10 +66,15 @@ const navLinkClass = css({
   },
 })
 
-const activeLinkClass = css({
+const activeLinkStyles = css.raw({
   color: 'accent',
   _hover: { color: 'accent' },
 })
+
+// Merge with css() rather than cx(): both set `color`, and joining the class
+// names would leave the winner to stylesheet order.
+const navLinkClass = css(navLinkStyles)
+const activeNavLinkClass = css(navLinkStyles, activeLinkStyles)
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
 
@@ -85,7 +90,7 @@ const NavItemLink = ({ item, isActive }: NavItemLinkProps) => (
       href={item.href}
       aria-label={item.ariaLabel}
       aria-current={isActive ? 'page' : undefined}
-      className={cx(navLinkClass, isActive ? activeLinkClass : undefined)}
+      className={isActive ? activeNavLinkClass : navLinkClass}
     >
       <svg
         aria-hidden="true"
