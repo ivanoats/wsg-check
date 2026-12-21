@@ -78,7 +78,7 @@
   "devDependencies": {
     "@ark-ui/react": "^5.39.2",
     "@eslint/js": "^10.0.1",
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.18.0",
     "@pandacss/dev": "^2.7.0",
     "@pandacss/preset-base": "^2.7.0",
     "@pandacss/preset-panda": "^2.7.0",
