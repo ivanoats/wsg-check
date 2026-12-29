@@ -137,7 +137,7 @@ Detects signals of unminified HTML in the served response using two heuristics a
 
 Checks for two common sources of render-blocking behaviour:
 
-1. **Scripts without `async` or `defer`** — blocks the HTML parser until the script downloads and executes.
+1. **Scripts without `async` or `defer`** — blocks the HTML parser until the script downloads and executes. `nomodule` scripts are ignored because modern browsers never load them, and `type="module"` scripts count as deferred.
 2. **Images without `loading="lazy"`** — forces eager-loading of all images regardless of viewport position.
 
 Scoring:
