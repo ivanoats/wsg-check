@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.8.2](https://github.com/ivanoats/wsg-check/compare/v0.8.1...v0.8.2) (2026-12-31)
+
+
+### Fixed
+
+* **checks:** ignore nomodule and module scripts in render-blocking check ([#300](https://github.com/ivanoats/wsg-check/issues/300)) ([ebd05ff](https://github.com/ivanoats/wsg-check/commit/ebd05ff971beca350b06fb6d93b187049a22d2d3)), refs [#298](https://github.com/ivanoats/wsg-check/issues/298)
+
+
+### Changed
+
+* add Codex instructions and the Q1 2027 evidence plan ([#289](https://github.com/ivanoats/wsg-check/issues/289)) ([3835974](https://github.com/ivanoats/wsg-check/commit/3835974084fe04449293bc620574317ed603079d))
+
+
+### Dependencies
+
+* **deps-dev:** bump @pandacss/dev from 1.12.1 to 2.7.0 ([#285](https://github.com/ivanoats/wsg-check/issues/285)) ([b459cd5](https://github.com/ivanoats/wsg-check/commit/b459cd5871d022eb0d854d312b8f3a0e8e72ddac))
+* **deps-dev:** bump minimatch from 11.0.10 to 11.0.31 ([#301](https://github.com/ivanoats/wsg-check/issues/301)) ([5f5773d](https://github.com/ivanoats/wsg-check/commit/5f5773dcc1d727c869971be88b4e956852174bce))
+* **deps-dev:** bump minimatch from 11.0.9 to 11.0.10 ([#281](https://github.com/ivanoats/wsg-check/issues/281)) ([4782dd4](https://github.com/ivanoats/wsg-check/commit/4782dd4b697398aa0efa945859577b6a50a1b058))
+* **deps-dev:** bump the development-minor-patch group across 1 directory with 13 updates ([#290](https://github.com/ivanoats/wsg-check/issues/290)) ([6249e59](https://github.com/ivanoats/wsg-check/commit/6249e59f2e982d5c261d79a474da10dca75c2a02))
+* **deps-dev:** bump the development-minor-patch group across 1 directory with 8 updates ([#304](https://github.com/ivanoats/wsg-check/issues/304)) ([8b13348](https://github.com/ivanoats/wsg-check/commit/8b133482931d1e509bf3f3254194024c2b511ff0))
+* **deps-dev:** bump vite from 8.3.5 to 8.4.4 ([#286](https://github.com/ivanoats/wsg-check/issues/286)) ([9151239](https://github.com/ivanoats/wsg-check/commit/9151239380bbcf7b5fb3fa4f88b3952018f70533))
+* **deps:** bump hono from 4.13.18 to 4.13.28 ([#292](https://github.com/ivanoats/wsg-check/issues/292)) ([2de9e20](https://github.com/ivanoats/wsg-check/commit/2de9e20a3d78251429b505463aa85dca88981f11))
+* **deps:** bump the actions-all group across 1 directory with 2 updates ([#287](https://github.com/ivanoats/wsg-check/issues/287)) ([43fde73](https://github.com/ivanoats/wsg-check/commit/43fde732f669d22ddaf8ed4c45547572c00a0139))
+* **deps:** bump the actions-all group across 1 directory with 2 updates ([#302](https://github.com/ivanoats/wsg-check/issues/302)) ([5c3f691](https://github.com/ivanoats/wsg-check/commit/5c3f6914cb20a3757186ccfffa9a1621726ea789))
+* **deps:** bump the production-minor-patch group across 1 directory with 2 updates ([#303](https://github.com/ivanoats/wsg-check/issues/303)) ([1389c03](https://github.com/ivanoats/wsg-check/commit/1389c03205032bce33b8a3b9717867c3f7022658))
+* **deps:** bump the production-minor-patch group with 2 updates ([#283](https://github.com/ivanoats/wsg-check/issues/283)) ([42b0643](https://github.com/ivanoats/wsg-check/commit/42b0643dc262db040f9b3e2f4cf719d2c447b2cf))
+* **deps:** bump ws from 8.23.1 to 8.23.4 ([#305](https://github.com/ivanoats/wsg-check/issues/305)) ([167740d](https://github.com/ivanoats/wsg-check/commit/167740d7ab84f4e56a491e6c68f3cc2c6074bbc8))
+* **deps:** combine and verify four Dependabot updates ([#279](https://github.com/ivanoats/wsg-check/issues/279)) ([9b69779](https://github.com/ivanoats/wsg-check/commit/9b69779b8f058410ec8485979efa10cf531f4274))
+* **deps:** override parse5 to 8.1.1 ([#291](https://github.com/ivanoats/wsg-check/issues/291)) ([2f7f7a5](https://github.com/ivanoats/wsg-check/commit/2f7f7a589bc42d1dfc7d50f1cc9e67380c4eab07))
+
 ## [0.8.1](https://github.com/ivanoats/wsg-check/compare/v0.8.0...v0.8.1) (2026-11-17)
 
 
