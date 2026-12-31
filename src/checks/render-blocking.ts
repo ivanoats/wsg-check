@@ -7,6 +7,8 @@
  *      These block the browser's HTML parser until the script has been
  *      downloaded, parsed, and executed, delaying the first paint and
  *      increasing time-to-interactive — both of which waste user energy.
+ *      `nomodule` scripts are ignored, since browsers with ES module support
+ *      never load them. `type="module"` scripts are deferred by default.
  *
  *   2. `<img>` elements without `loading="lazy"`, which forces the browser to
  *      fetch all images immediately regardless of whether they are visible in
@@ -31,9 +33,10 @@ const RESOURCES = [
 ]
 
 export const checkRenderBlocking: CheckFn = (page) => {
-  // Preload hints share type 'script' but have no src.
+  // Preload hints share type 'script' but have no src. Modern browsers never
+  // load `nomodule` scripts (Next.js ships its legacy polyfills in one).
   const scripts = page.parsedPage.resources.filter(
-    (r) => r.type === 'script' && 'src' in r.attributes
+    (r) => r.type === 'script' && 'src' in r.attributes && !('nomodule' in r.attributes)
   )
   const images = page.parsedPage.resources.filter((r) => r.type === 'image')
 
@@ -54,9 +57,13 @@ export const checkRenderBlocking: CheckFn = (page) => {
   // ── Render-blocking scripts ───────────────────────────────────────────────
   // A script is blocking when it has neither the `async` nor the `defer`
   // attribute.  Both attributes are boolean so they appear in `attributes`
-  // with an empty-string value when present.
+  // with an empty-string value when present.  Module scripts are deferred
+  // without either attribute.
   const blockingScripts = scripts.filter(
-    (s) => !('async' in s.attributes) && !('defer' in s.attributes)
+    (s) =>
+      !('async' in s.attributes) &&
+      !('defer' in s.attributes) &&
+      s.attributes.type?.trim().toLowerCase() !== 'module'
   )
 
   if (blockingScripts.length > 0) {
@@ -107,7 +114,7 @@ export const checkRenderBlocking: CheckFn = (page) => {
     successCriterion: SUCCESS_CRITERION,
     status: 'pass',
     score: 100,
-    message: 'All scripts use async or defer, and all images use loading="lazy".',
+    message: 'No render-blocking scripts found, and all images use loading="lazy".',
     impact: 'high',
     category: 'web-dev',
     machineTestable: true,

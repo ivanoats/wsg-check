@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { checkRenderBlocking } from '@/checks/render-blocking'
 import type { PageData } from '@/core/types'
-import type { ResourceReference } from '@/utils/html-parser'
+import { parseHtml, type ResourceReference } from '@/utils/html-parser'
 import { expectRecommendationAndResources } from './helpers'
 
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
@@ -217,5 +217,49 @@ describe('checkRenderBlocking (WSG 3.8)', () => {
       makePageData([makePreloadScript('https://example.com/a.js')])
     )
     expect(result.status).toBe('not-applicable')
+  })
+
+  it('ignores a nomodule script when the other scripts are async', async () => {
+    const resources = [
+      makeScript('https://example.com/polyfills.js', { nomodule: '' }),
+      makeScript('https://example.com/app.js', { async: '' }),
+    ]
+    const result = await checkRenderBlocking(makePageData(resources))
+    expect(result.status).toBe('pass')
+    expect(result.score).toBe(100)
+  })
+
+  it('ignores the noModule attribute as Next.js writes it in HTML', async () => {
+    const html =
+      '<!DOCTYPE html><html><body><script src="/polyfills.js" noModule=""></script>' +
+      '<script src="/app.js" async=""></script></body></html>'
+    const { resources } = parseHtml(html, 'https://example.com')
+    const result = await checkRenderBlocking(makePageData(resources))
+    expect(result.status).toBe('pass')
+  })
+
+  it('reports only the blocking script when a nomodule script is also present', async () => {
+    const resources = [
+      makeScript('https://example.com/polyfills.js', { nomodule: '' }),
+      makeScript('https://example.com/blocking.js'),
+    ]
+    const result = await checkRenderBlocking(makePageData(resources))
+    expect(result.status).toBe('fail')
+    expect(result.message).toContain('1 render-blocking')
+    expect(result.details).toBe('https://example.com/blocking.js')
+  })
+
+  it('returns not-applicable when the only script is nomodule', async () => {
+    const result = await checkRenderBlocking(
+      makePageData([makeScript('https://example.com/polyfills.js', { nomodule: '' })])
+    )
+    expect(result.status).toBe('not-applicable')
+  })
+
+  it.each(['module', 'Module'])('passes a type="%s" script, deferred by default', async (type) => {
+    const result = await checkRenderBlocking(
+      makePageData([makeScript('https://example.com/app.js', { type })])
+    )
+    expect(result.status).toBe('pass')
   })
 })
