@@ -84,7 +84,7 @@
     "@pandacss/preset-panda": "^2.7.0",
     "@park-ui/panda-preset": "^0.43.1",
     "@playwright/test": "^1.63.0",
-    "@sustainablewebsites/verdant-design": "^0.1.1",
+    "@sustainablewebsites/verdant-design": "^0.6.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.2",
     "@types/react": "^19.2.14",
